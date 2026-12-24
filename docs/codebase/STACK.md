@@ -1,6 +1,6 @@
 # Stack tecnológico
 
-Código analizado: `4839209` (rama `main`). Skill configurado: `0205208ddd355a41ddf4936838748f74047f08fa`.
+Código analizado: `c27135341f0612a3d00164330be59252bd4476c8` (rama `main`). Skills configurados en `.github/workflows/generate-codebase-knowledge.md`: `acquire-codebase-knowledge` `0205208ddd355a41ddf4936838748f74047f08fa`; `map-repository-relationships` `006318fa22ded6e9c3336798c18ad1399cc4c3f7`.
 
 ## 1) Resumen de runtime
 
@@ -30,6 +30,7 @@ Las versiones no están fijadas en el POM; las gestiona el parent 3.4.3. Las ver
 | spring-boot-starter-test (scope `test`) | JUnit 5 y AssertJ | pom.xml:11; src/test/java/com/example/bank/risk/ScreeningPolicyTest.java:3,8 |
 | Linter / formateador | Ninguno configurado | Scan: "No linting or formatting config files found" |
 | Cobertura | Ninguna configurada (sin JaCoCo) | pom.xml:1-14 |
+| GitHub Actions (CI, fuera del runtime) | Workflows de generación y publicación de documentación | .github/workflows/generate-codebase-knowledge.md:2-5; .github/workflows/publish-codebase-docs.yml:3-8 |
 
 ## 4) Comandos clave
 
@@ -49,7 +50,7 @@ Lint y formato: [TODO] no hay configuración.
 - Puerto HTTP: 8103 (application.properties:2).
 - Base de datos: H2 en fichero relativo `./data/risk-screening` (application.properties:3).
 - Variables de entorno leídas por el código: ninguna directa. Una búsqueda de `getenv` y `System.getProperty` en `src/` no devolvió resultados.
-- Propiedad de configuración requerida: `bank.services.customer-url`, inyectada con `@Value` (src/main/java/com/example/bank/risk/client/CustomerClient.java:16). Valor por defecto: `http://localhost:8101` (application.properties:6).
+- Propiedad de configuración requerida: `bank.services.customer-url`, inyectada con `@Value` (src/main/java/com/example/bank/risk/client/CustomerClient.java:16). Valor configurado: `http://localhost:8101` (application.properties:6). No hay valor por defecto en código: `@Value` no define fallback.
 - Mecanismo de sobrescritura por entorno: [TODO] no definido en el repositorio.
 - `.env.example` o equivalentes: no existen.
 
@@ -58,4 +59,5 @@ Lint y formato: [TODO] no hay configuración.
 - pom.xml
 - src/main/resources/application.properties
 - src/main/java/com/example/bank/risk/client/CustomerClient.java
-- .github/workflows/generate-codebase-knowledge.md (define el skill configurado en la línea 12)
+- .github/workflows/generate-codebase-knowledge.md (define los skills en las líneas 12 y 14)
+- .github/workflows/publish-codebase-docs.yml

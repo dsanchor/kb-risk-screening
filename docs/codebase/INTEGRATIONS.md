@@ -4,9 +4,14 @@
 
 | Sistema | Tipo | Finalidad | Modelo de autenticación | Criticidad | Evidencia |
 |---------|------|-----------|-------------------------|------------|-----------|
-| Servicio de clientes (`bank.services.customer-url`) | API REST saliente (HTTP) | Obtener estado, KYC, nivel de riesgo y país del cliente. Endpoint `GET /api/v1/customers/{id}` | Ninguno en el código: no se envían cabeceras de autenticación. [TODO] confirmar con el servicio real | Alta: sin su respuesta no hay decisión (503) | CustomerClient.java:16, 22-23; ScreeningService.java:35-38; application.properties:6 |
-| Base de datos H2 en fichero | Base de datos embebida | Persistir las decisiones en `transfer_screenings` | Sin credenciales configuradas (`spring.datasource.url` sin usuario ni contraseña) | Alta para la trazabilidad de decisiones | application.properties:3; pom.xml:10; Screening.java:13 |
-| API REST entrante | Entrada HTTP | Exponer `/api/v1/screenings` | Ninguno en el código | Alta | ScreeningController.java:20, 28-33 |
+| Servicio de clientes (`bank.services.customer-url`) | API REST saliente (HTTP) | Obtener estado, KYC y nivel de riesgo del cliente. `countryCode` se recibe y no se usa. Endpoint `GET /api/v1/customers/{id}` | Ninguno en el código: no se envían cabeceras de autenticación. [TODO] confirmar con el servicio real | Alta: sin su respuesta no hay decisión (503) | CustomerClient.java:13, 16, 22-23; ScreeningService.java:35-38; application.properties:6 |
+| Base de datos H2 en fichero | Base de datos embebida | Persistir las decisiones en `transfer_screenings` | Sin usuario ni contraseña en `spring.datasource.url` (application.properties:3); valores por defecto de Spring Boot [TODO] no verificado | [ASK USER] criticidad de negocio. En código, cada decisión se persiste | application.properties:3; pom.xml:10; Screening.java:13 |
+| API REST entrante | Entrada HTTP | Exponer `/api/v1/screenings` | Ninguno en el código | [ASK USER] criticidad de negocio | ScreeningController.java:20, 28-33 |
+
+Integraciones de CI (no forman parte del runtime de la aplicación):
+
+- Publicación de documentación en Azure Blob con OIDC: `azure/login@v2` (publish-codebase-docs.yml:44) con `id-token: write` (línea 14). Las subidas son `az storage blob upload` (líneas 81 y 132). Las cuentas de almacenamiento se leen de variables de repositorio (líneas 32-33, 52); sus nombres reales no están en el repositorio: [TODO].
+- Skills de generación descargados a SHA fijados (generate-codebase-knowledge.md:12, 14).
 
 ## 2) Almacenes de datos
 
@@ -20,7 +25,7 @@ Entidad persistida: `Screening` en la tabla `transfer_screenings`. Clave primari
 
 - Fuentes de credenciales: ninguna. El repositorio no contiene credenciales. La búsqueda de `password`, `secret`, `apikey`, `api_key` y `token` en `src/` y `pom.xml` no devolvió resultados.
 - Lectura de configuración: solo `bank.services.customer-url`, vía `@Value` (CustomerClient.java:16).
-- Comprobación de hardcoding: `application.properties:6` contiene una URL local por defecto (`http://localhost:8101`) en HTTP, sin TLS.
+- Valor en configuración: `application.properties:6` contiene una URL HTTP local (`http://localhost:8101`), sin TLS. No hay credenciales en el repositorio.
 - Rotación y ciclo de vida: [TODO] no aplica en el código.
 
 ## 4) Fiabilidad y comportamiento ante fallos
