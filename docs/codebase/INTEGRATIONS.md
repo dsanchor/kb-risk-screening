@@ -1,13 +1,13 @@
 # Integraciones externas
 
-Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02`.
+Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a`.
 
 ## 1) Inventario de integraciones
 
 | Sistema | Tipo | Finalidad | Modelo de autenticación | Criticidad | Evidencia |
 |---------|------|-----------|-------------------------|------------|-----------|
-| Servicio de clientes (`bank.services.customer-url`) | API REST saliente (HTTP) | Obtener estado, KYC y nivel de riesgo del cliente. `GET /api/v1/customers/{id}`. El campo `countryCode` se recibe pero no se usa | Ninguno en el código: no se envían cabeceras de autenticación. [TODO] confirmar con el servicio real | Alta: sin su respuesta no hay decisión (503) | `CustomerClient.java:13, 16, 22-23`; `ScreeningService.java:35-38` |
-| Base de datos H2 | Base de datos embebida (`runtime`) | Persistir las decisiones en `transfer_screenings` | [TODO] configuración de datasource en `application.properties` no verificada | [ASK USER] criticidad de negocio. En código, cada decisión se persiste | `pom.xml:10`; `Screening.java:13`; `ScreeningService.java:40` |
+| Servicio de clientes (`bank.services.customer-url`) | API REST saliente (HTTP) | Obtener estado, KYC y nivel de riesgo del cliente. `GET /api/v1/customers/{id}`. El campo `countryCode` se recibe pero no se usa | Ninguno en el código: no se envían cabeceras de autenticación. [TODO] confirmar con el servicio real | Alta: sin su respuesta no hay decisión (503) | `CustomerClient.java:13, 16, 22-23`; `ScreeningService.java:35-38`; `application.properties:6` |
+| Base de datos H2 | Base de datos embebida en fichero (`runtime`) | Persistir las decisiones en `transfer_screenings` | `application.properties` no define usuario ni contraseña del datasource | [ASK USER] criticidad de negocio. En código, cada decisión se persiste | `pom.xml:10`; `application.properties:3`; `Screening.java:13`; `ScreeningService.java:40` |
 | API REST entrante | Entrada HTTP | Exponer `/api/v1/screenings` | Ninguno en el código | [ASK USER] criticidad de negocio | `ScreeningController.java:19-20, 28-33` |
 
 Integraciones de CI (no forman parte del runtime de la aplicación):
@@ -19,7 +19,7 @@ Integraciones de CI (no forman parte del runtime de la aplicación):
 
 | Almacén | Rol | Capa de acceso | Riesgo clave | Evidencia |
 |---------|-----|----------------|--------------|-----------|
-| Tabla `transfer_screenings` (H2) | Almacén de decisiones de cribado | `ScreeningRepository` (Spring Data JPA) | Esquema sin migraciones versionadas en el repositorio (no hay Flyway ni Liquibase en `pom.xml`). [TODO] Modo de generación del esquema no verificado | `ScreeningRepository.java:6`; `Screening.java:13` |
+| Tabla `transfer_screenings` (H2) | Almacén de decisiones de cribado | `ScreeningRepository` (Spring Data JPA) | Esquema sin migraciones versionadas en el repositorio (no hay Flyway ni Liquibase en `pom.xml`). `ddl-auto=update` lo genera Hibernate en ejecución | `ScreeningRepository.java:6`; `Screening.java:13`; `application.properties:4` |
 
 Entidad persistida: `Screening` en la tabla `transfer_screenings`. Clave primaria `transferId` (longitud máxima 40). Importe con precisión 19 y escala 2 (`Screening.java:13-18`).
 
@@ -27,7 +27,7 @@ Entidad persistida: `Screening` en la tabla `transfer_screenings`. Clave primari
 
 - Fuentes de credenciales: ninguna observada en `src/` ni en `pom.xml`. Búsquedas de `password`, `secret`, `apikey`, `api_key` y `token` sin resultados.
 - Lectura de configuración: solo `bank.services.customer-url`, vía `@Value` (`CustomerClient.java:16`).
-- El valor de configuración de `application.properties` no se pudo leer en este análisis, por lo que no se documenta ningún valor concreto.
+- `src/main/resources/application.properties` define `bank.services.customer-url=http://localhost:8101` (`application.properties:6`): valor local con esquema HTTP. No contiene claves de credenciales. El mecanismo de sobrescritura en despliegue es [TODO].
 - Rotación y ciclo de vida: [TODO] no aplica en el código observado.
 
 ## 4) Fiabilidad y comportamiento ante fallos
@@ -49,7 +49,7 @@ Entidad persistida: `Screening` en la tabla `transfer_screenings`. Clave primari
 - `src/main/java/com/example/bank/risk/service/ScreeningService.java`
 - `src/main/java/com/example/bank/risk/domain/Screening.java`
 - `src/main/java/com/example/bank/risk/repository/ScreeningRepository.java`
-- `src/main/resources/application.properties` (existe; contenido no leído)
+- `src/main/resources/application.properties` (claves verificadas en las líneas 1-6)
 - `pom.xml`
 - `.github/workflows/publish-codebase-docs.yml`
 - `.github/workflows/generate-codebase-knowledge.md`

@@ -1,6 +1,6 @@
 # Stack tecnológico
 
-Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02` (rama `main`). Skills configurados en `.github/workflows/generate-codebase-knowledge.md`: `acquire-codebase-knowledge` `0205208ddd355a41ddf4936838748f74047f08fa` (línea 12); `map-repository-relationships` `e58e77026e92f706a7aa1ea811523e7db49b1619` (línea 14).
+Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a` (rama `main`). Skills configurados en `.github/workflows/generate-codebase-knowledge.md`: `acquire-codebase-knowledge` `0205208ddd355a41ddf4936838748f74047f08fa` (línea 12); `map-repository-relationships` `c68399d6cbf295fdebf29b45e361f3d949beacf4` (línea 14).
 
 ## 1) Resumen de runtime
 
@@ -34,7 +34,7 @@ Las versiones no están fijadas en el POM; las gestiona el parent 3.4.3. Las ver
 
 ## 4) Comandos clave
 
-No se ejecutó Maven en este análisis; los comandos son estándar y quedan sin verificar.
+No se ejecutó Maven en este análisis (la ejecución de comandos fue denegada por el entorno); los comandos son estándar y quedan sin verificar.
 
 ```bash
 mvn test                  # [TODO] no ejecutado: verificar
@@ -46,16 +46,16 @@ Lint y formato: no hay configuración en el repositorio.
 
 ## 5) Entorno y configuración
 
-- Fuentes de configuración: `src/main/resources/application.properties`. [TODO] Su contenido no se pudo leer durante este análisis (permiso denegado); los valores de configuración no se han verificado y no se documentan aquí.
-- Propiedad de configuración requerida: `bank.services.customer-url`, inyectada con `@Value` (`src/main/java/com/example/bank/risk/client/CustomerClient.java:16`). El código no define valor por defecto.
+- Fuentes de configuración: `src/main/resources/application.properties` (líneas 1-6). Claves verificadas: `spring.application.name=risk-screening`, `server.port=8103`, `spring.datasource.url=jdbc:h2:file:./data/risk-screening`, `spring.jpa.hibernate.ddl-auto=update`, `spring.jpa.open-in-view=false` y `bank.services.customer-url`. El fichero no define claves de credenciales.
+- Propiedad de configuración requerida: `bank.services.customer-url`, inyectada con `@Value` (`src/main/java/com/example/bank/risk/client/CustomerClient.java:16`). Está definida en `application.properties:6` con un valor local; el código no define valor por defecto.
 - Variables de entorno leídas por el código: ninguna. Búsqueda de `getenv` y `System.getProperty` en `src/` sin resultados.
-- Mecanismo de sobrescritura por entorno: [TODO] no verificado.
+- Mecanismo de sobrescritura por entorno: [TODO] no verificado. El valor de despliegue de `bank.services.customer-url` no está en el repositorio.
 - `.env.example` o equivalentes: no existen.
 
 ## 6) Evidencia
 
 - `pom.xml`
 - `src/main/java/com/example/bank/risk/client/CustomerClient.java`
-- `src/main/resources/application.properties` (existe; contenido no leído)
+- `src/main/resources/application.properties` (claves verificadas en la sección 5)
 - `.github/workflows/generate-codebase-knowledge.md` (skills en las líneas 12 y 14)
 - `.github/workflows/publish-codebase-docs.yml`

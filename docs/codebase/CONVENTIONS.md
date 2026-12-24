@@ -1,6 +1,6 @@
 # Convenciones de código
 
-Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02`.
+Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a`.
 
 ## 1) Reglas de nombres
 

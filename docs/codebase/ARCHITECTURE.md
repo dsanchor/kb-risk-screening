@@ -1,6 +1,6 @@
 # Arquitectura
 
-Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02`.
+Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a`.
 
 ## 1) Estilo arquitectónico
 
@@ -9,7 +9,7 @@ Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02`.
 - Restricciones que condicionan el diseño:
   1. El código no contiene autenticación ni autorización. No hay dependencia de seguridad en `pom.xml:7-11` ni anotaciones de seguridad en `src/`.
   2. La llamada a la API de clientes es síncrona y ocurre dentro de la decisión (`ScreeningService.java:35`).
-  3. El esquema de persistencia no tiene migraciones versionadas en el repositorio: no hay Flyway ni Liquibase en `pom.xml`. [TODO] Cómo se genera el esquema en ejecución depende de `application.properties`, que no se pudo leer.
+  3. El esquema de persistencia no tiene migraciones versionadas en el repositorio: no hay Flyway ni Liquibase en `pom.xml`. El esquema lo genera Hibernate en ejecución con `spring.jpa.hibernate.ddl-auto=update` (`src/main/resources/application.properties:4`).
 
 ## 2) Flujo del sistema
 
@@ -67,3 +67,4 @@ Lectura: `GET /api/v1/screenings/{id}` llama a `ScreeningService.get`, que lanza
 - `src/main/java/com/example/bank/risk/client/CustomerClient.java`
 - `src/main/java/com/example/bank/risk/domain/Screening.java`
 - `src/main/java/com/example/bank/risk/repository/ScreeningRepository.java`
+- `src/main/resources/application.properties`
