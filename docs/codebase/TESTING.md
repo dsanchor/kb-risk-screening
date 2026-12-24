@@ -1,12 +1,12 @@
 # Testing
 
-Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02`.
+Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a`.
 
 ## 1) Stack de test y comandos
 
 - Framework principal: JUnit 5 (vía `spring-boot-starter-test`, `pom.xml:11`). Versión: gestionada por el parent 3.4.3 [TODO] no verificada en ejecución.
 - Asserts y mocks: AssertJ (`ScreeningPolicyTest.java:3`). No hay librería de mocks en uso.
-- Comandos: no ejecutados en este análisis. Son comandos Maven estándar y deben verificarse:
+- Comandos: no ejecutados en este análisis (la ejecución de comandos fue denegada por el entorno). Son comandos Maven estándar y deben verificarse:
 
 ```bash
 mvn test                              # [TODO] no ejecutado: ejecutar todos los tests

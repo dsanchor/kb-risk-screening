@@ -1,6 +1,6 @@
 # Estructura del código
 
-Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02`.
+Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a`.
 
 ## 1) Mapa de primer nivel
 
@@ -8,7 +8,7 @@ Código analizado: `0b54c17f942b1b1d6d6251bdfca1273897c5ff02`.
 |------|-----------|-----------|
 | `pom.xml` | Descriptor Maven: parent Spring Boot, dependencias y plugin | `pom.xml` |
 | `src/main/java/com/example/bank/risk/` | Código de producción (paquete base `com.example.bank.risk`) | árbol de `src/` |
-| `src/main/resources/` | Contiene `application.properties`. Su contenido no se pudo leer en este análisis | árbol de `src/` |
+| `src/main/resources/` | Contiene `application.properties` con la configuración de la aplicación: nombre, puerto, datasource H2, `ddl-auto=update` y `bank.services.customer-url` | `src/main/resources/application.properties:1-6` |
 | `src/test/java/com/example/bank/risk/` | Único test: `ScreeningPolicyTest.java` | árbol de `src/` |
 | `.github/workflows/` | Generación de esta documentación (`generate-codebase-knowledge.md` y su `.lock.yml` generado) y publicación en Azure Blob (`publish-codebase-docs.yml`) | `git ls-files .github` |
 | `.github/aw/actions-lock.json` | Fichero de bloqueo de acciones del workflow. Contenido no inspeccionado | `git ls-files .github` |
@@ -53,5 +53,5 @@ Los paquetes son los observados en el árbol. No hay reglas de arquitectura docu
 - `src/main/java/com/example/bank/risk/RiskApplication.java`
 - `src/main/java/com/example/bank/risk/api/ScreeningController.java`
 - `src/main/java/com/example/bank/risk/service/ScreeningService.java`
-- `src/main/resources/application.properties` (existe; contenido no leído)
+- `src/main/resources/application.properties`
 - `.gitattributes`
