@@ -1,6 +1,6 @@
 # Integraciones externas
 
-Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a`.
+Código analizado: `d226035b9bfaae3d2c8a6c6a25d15f5a3f88e8e2`.
 
 ## 1) Inventario de integraciones
 

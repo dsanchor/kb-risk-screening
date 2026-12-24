@@ -1,6 +1,6 @@
 # Stack tecnológico
 
-Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a` (rama `main`). Skills configurados en `.github/workflows/generate-codebase-knowledge.md`: `acquire-codebase-knowledge` `0205208ddd355a41ddf4936838748f74047f08fa` (línea 12); `map-repository-relationships` `c68399d6cbf295fdebf29b45e361f3d949beacf4` (línea 14).
+Código analizado: `d226035b9bfaae3d2c8a6c6a25d15f5a3f88e8e2` (rama `main`). Skills configurados en `.github/workflows/generate-codebase-knowledge.md`: `acquire-codebase-knowledge` `0205208ddd355a41ddf4936838748f74047f08fa` (línea 12); `map-repository-relationships` `7f808993b0ff251abd0afcbaa300796fd08dff18` (línea 14).
 
 ## 1) Resumen de runtime
 
