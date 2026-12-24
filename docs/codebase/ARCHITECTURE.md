@@ -1,6 +1,6 @@
 # Arquitectura
 
-Código analizado: `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a`.
+Código analizado: `d226035b9bfaae3d2c8a6c6a25d15f5a3f88e8e2`.
 
 ## 1) Estilo arquitectónico
 
@@ -39,7 +39,7 @@ Lectura: `GET /api/v1/screenings/{id}` llama a `ScreeningService.get`, que lanza
 | `service` (política) | Reglas de decisión sin dependencias externas | I/O | `ScreeningPolicy.java:8-26` |
 | `client` | Llamar al servicio de clientes con timeouts y validar la respuesta | Decisiones de riesgo | `CustomerClient.java:11-29` |
 | `repository` | Acceso a datos mediante Spring Data | Lógica de negocio | `ScreeningRepository.java:6` |
-| `domain` | Entidad persistida y enum `Decision` | Lógica (solo getters y constructor) | `Screening.java:12-38` |
+| `domain` | Entidad persistida y enum `Decision` | Lógica (solo getters y constructor) | `Screening.java:12-36` |
 
 ## 4) Patrones reutilizados
 

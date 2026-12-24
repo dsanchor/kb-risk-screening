@@ -10,7 +10,7 @@
 | Propietario / repositorio | `dsanchor` / `kb-risk-screening` |
 | URL del repositorio | https://github.com/dsanchor/kb-risk-screening |
 | Documento fuente | `docs/graph/RELATIONSHIPS.md` |
-| Commit de código analizado | `118ee1655ce84d2f43e3a89f3cc2c2d9701be30a` |
+| Commit de código analizado | `d226035b9bfaae3d2c8a6c6a25d15f5a3f88e8e2` |
 | Fecha de extracción | 2026-12-24 |
 
 Relationship count: 3
@@ -27,9 +27,9 @@ Risk Screening expone la API REST de screenings (`github:dsanchor/kb-risk-screen
 
 Evidencia: `src/main/java/com/example/bank/risk/RiskApplication.java:6-8`; `src/main/java/com/example/bank/risk/api/ScreeningController.java:19-20, 28-31, 32-33`; símbolos `ScreeningController.screen` y `ScreeningController.get`.
 
-### Llamada saliente a la API de clientes
+### Llamada saliente a `GET /api/v1/customers/{id}`
 
-Risk Screening (`github:dsanchor/kb-risk-screening:componente:risk-screening`) invoca la API REST de clientes (`github:dsanchor/kb-risk-screening:interfaz:rest-api-v1-customers-by-id`) mediante una petición HTTP `GET /api/v1/customers/{id}`. La URL base es configurable con la propiedad `bank.services.customer-url`, y el cuerpo de la respuesta se mapea al registro `CustomerProfile`.
+Risk Screening (`github:dsanchor/kb-risk-screening:componente:risk-screening`) invoca mediante una petición HTTP `GET /api/v1/customers/{id}` la interfaz `github:dsanchor/kb-risk-screening:interfaz:rest-api-v1-customers-by-id`. La URL base de esa interfaz se toma de la propiedad `bank.services.customer-url`, y el cuerpo de la respuesta se mapea al registro `CustomerProfile`.
 
 Evidencia: `src/main/java/com/example/bank/risk/client/CustomerClient.java:16, 22-23`; invocación desde `src/main/java/com/example/bank/risk/service/ScreeningService.java:35`; símbolo `CustomerClient.get`.
 
