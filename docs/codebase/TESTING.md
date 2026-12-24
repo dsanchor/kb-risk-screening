@@ -15,7 +15,7 @@ mvn -Dtest=ScreeningPolicyTest test   # [TODO] no ejecutado: solo el test unitar
 
 ## 2) Organización de tests
 
-- Ubicación: `src/test/java/com/example/bank/risk/`. El paquete coincide con el del código.
+- Ubicación: `src/test/java/com/example/bank/risk/`. El paquete raíz coincide con el del código, pero el test no replica el subpaquete `service` de la clase probada (ScreeningPolicyTest.java:1, 6).
 - Ficheros de test: uno solo, `ScreeningPolicyTest.java`.
 - Convención de nombres: `*Test.java`.
 - Ficheros de setup o configuración de test: ninguno. No hay `src/test/resources`.
@@ -28,25 +28,25 @@ mvn -Dtest=ScreeningPolicyTest test   # [TODO] no ejecutado: solo el test unitar
 | Integración | No | API REST, JPA, cliente HTTP | Sin `@SpringBootTest`, `MockMvc` ni `@DataJpaTest` (búsqueda sin resultados) |
 | E2E | No | Flujo completo POST/GET | No existe |
 
-Motivos de `ScreeningPolicy.assess` que cubre el único test:
+Decisiones de `ScreeningPolicy.assess` que cubre el único test (verifica solo `decision`; no comprueba `reason`):
 
-- `CHECKS_PASSED` → APPROVED (ScreeningPolicyTest.java:14-15).
-- `HIGH_CUSTOMER_RISK` → REVIEW (líneas 16-17).
-- `CUSTOMER_NOT_ELIGIBLE` → REJECTED (líneas 18-19).
+- Caso `ACTIVE`/`VERIFIED`/`LOW` → APPROVED (ScreeningPolicyTest.java:14-15).
+- Caso riesgo `HIGH` → REVIEW (líneas 16-17).
+- Caso `SUSPENDED` → REJECTED (líneas 18-19).
 
-Motivos no cubiertos:
+Ramas de decisión sin cobertura en el test:
 
-- `UNSUPPORTED_CURRENCY` (ScreeningPolicy.java:12).
-- `MEDIUM_RISK_THRESHOLD` (ScreeningPolicy.java:17-18).
-- `UNKNOWN_CUSTOMER_RISK` (ScreeningPolicy.java:20-21).
-- `TRANSFER_THRESHOLD` (ScreeningPolicy.java:23).
+- Divisa distinta de EUR → REJECTED (ScreeningPolicy.java:12).
+- Riesgo `MEDIUM` con importe mayor que 1000.00 → REVIEW (ScreeningPolicy.java:17-18).
+- Riesgo distinto de `LOW`/`MEDIUM`/`HIGH` → REVIEW (ScreeningPolicy.java:20-21).
+- Importe mayor que 5000.00 → REVIEW (ScreeningPolicy.java:23).
 - Valores límite de importe: 1000.00 y 5000.00 (ScreeningPolicy.java:17, 23).
 
 ## 4) Aislamiento y mocking
 
 - Estrategia principal: instanciación directa. `ScreeningPolicy` no tiene dependencias (ScreeningPolicyTest.java:13).
 - Garantías de aislamiento: no aplican. No hay estado compartido ni fixtures.
-- Fallo frecuente: no observado en el código. [TODO] sin historial de CI.
+- Fallo frecuente: no observado en el código. No hay workflow que ejecute tests: ningún fichero de `.github/workflows/`, `src/` ni `pom.xml` contiene `mvn` (búsqueda sin resultados).
 
 ## 5) Cobertura y señales de calidad
 

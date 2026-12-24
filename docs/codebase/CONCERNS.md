@@ -18,7 +18,7 @@
 | Umbrales de decisión literales | Reglas escritas inline | ScreeningPolicy.java:17 (1000.00), :23 (5000.00), :12 (`"EUR"`) | Cambiar umbrales requiere recompilar y no hay tests de límites | Externalizar a configuración y añadir tests de frontera |
 | `countryCode` recibido y no usado | El campo se parsea pero la política no lo usa | CustomerClient.java:13; búsqueda de `countryCode` solo en esa línea | Campo sin propósito claro. [ASK USER] si debe participar en la decisión | Decidir si se usa o se elimina |
 | Divisa: la validación y la política no coinciden | La validación acepta tres letras mayúsculas; la política rechaza todo lo que no sea EUR | ScreeningController.java:25; ScreeningPolicy.java:12 | Transferencias no EUR se persisten como REJECTED (ScreeningService.java:40) | [ASK USER] confirmar si deben persistirse o rechazarse antes |
-| Configuración de test vacía | Solo hay un test | src/test/java/com/example/bank/risk/ScreeningPolicyTest.java | Regresiones en el servicio, el controlador y el cliente no se detectan | Añadir tests de integración y de servicio |
+| Cobertura de tests limitada | Solo hay un test | src/test/java/com/example/bank/risk/ScreeningPolicyTest.java | Regresiones en el servicio, el controlador y el cliente no se detectan | Añadir tests de integración y de servicio |
 
 Nota sobre el scan: la sección "TODO / FIXME / HACK" lista coincidencias en `.github/skills/acquire-codebase-knowledge/scripts/scan.py`. Son cadenas del propio script, no deuda de producción. En `src/` no hay TODO, FIXME ni HACK (búsqueda con `git grep`).
 
@@ -28,7 +28,7 @@ Nota sobre el scan: la sección "TODO / FIXME / HACK" lista coincidencias en `.g
 |--------|-----------------|-----------|-------------------|--------|
 | Endpoints sin autenticación | A01 Control de acceso roto / A07 Fallos de autenticación | ScreeningController.java:28-33 | Ninguna | Falta autenticación y autorización |
 | Llamada saliente sin autenticación ni TLS por defecto | A02 Fallos criptográficos | CustomerClient.java:22-23; application.properties:6 | Timeouts | Sin autenticación de servicio ni TLS en el valor por defecto |
-| Entrada no validada | A03 Inyección | ScreeningController.java:22-25 | Patrones y tamaños en el DTO; `customerId` pasa como variable de ruta (CustomerClient.java:23) | El patrón limita el alfabeto. La brecha es menor |
+| Validación de entrada parcial | Patrones y tamaños en el DTO; `customerId` pasa como variable de ruta (CustomerClient.java:23) | El patrón limita el alfabeto. La brecha es menor |
 | Mensajes de error internos | A05 Configuración insegura | ScreeningService.java:29, 37, 45 | Mensajes fijos. La causa no se incluye en el cuerpo de la respuesta de forma explícita | Ninguna observada. [TODO] verificar la configuración de errores en ejecución |
 | Credenciales en el código | N/A | Búsqueda de `password`, `secret`, `apikey`, `token` sin resultados | Ninguna credencial | N/A |
 
@@ -42,11 +42,11 @@ Nota sobre el scan: la sección "TODO / FIXME / HACK" lista coincidencias en `.g
 
 ## 5) Áreas frágiles y de alto churn
 
-El historial de git tiene un único commit (`4839209`). Por eso el ranking de churn del scan no es informativo: todos los ficheros aparecen con churn 1.
+El historial de git tiene un único commit (`c271353`, igual al commit analizado). Por eso el ranking de churn del scan no es informativo: todos los ficheros aparecen con churn 1.
 
 | Área | Por qué es frágil | Señal de churn | Estrategia segura de cambio |
 |------|-------------------|----------------|-----------------------------|
-| `ScreeningPolicy.java` | Reglas de negocio con varias ramas y umbrales literales | Sin historial. Por estructura: 6 ramas de decisión | Añadir tests de frontera antes de cambiar umbrales |
+| `ScreeningPolicy.java` | Reglas de negocio con varias ramas y umbrales literales | Sin historial. Por estructura: 7 salidas de decisión (ScreeningPolicy.java:12-24) | Añadir tests de frontera antes de cambiar umbrales |
 | `ScreeningService.java` | Combina transacción, llamada remota, idempotencia y persistencia | Sin historial. Por estructura: concentra el flujo | Cambiar en pasos pequeños y con tests de los códigos 409, 503 y 404 |
 | `generate-codebase-knowledge.lock.yml` | Fichero generado (`.gitattributes:1`) | Excluido del análisis de convenciones | No editar a mano |
 
